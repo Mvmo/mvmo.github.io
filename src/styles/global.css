@@ -1,67 +1,118 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
-body {
-	font-family: Verdana, sans-serif;
-	margin: auto;
-	padding: 20px;
-	max-width: 65ch;
-	text-align: left;
-	background-color: #fff;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	line-height: 1.5;
-	color: #444;
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+    --color-*: initial;
+    --color-transparent: transparent;
+    --color-black: #000;
+    --color-white: #fff;
+    --color-current: currentColor;
+
+    --color-bg0h: #1d2021;
+    --color-bg0: #282828;
+    --color-bg0s: #32302f;
+    --color-bg1: #3c3836;
+    --color-bg2: #504945;
+    --color-bg3: #665c54;
+    --color-bg4: #7c6f64;
+    --color-fg: #ebdbb2;
+    --color-fg2: #d5c4a1;
+    --color-fg3: #bdae93;
+    --color-fg4: #a89984;
+    --color-gray: #928374;
+
+    --color-red: #fb4934;
+    --color-green: #b8bb26;
+    --color-yellow: #fabd2f;
+    --color-blue: #83a598;
+    --color-purple: #d3869b;
+    --color-aqua: #8ec07c;
+    --color-orange: #fe8019;
+
+    --color-red-dim: #cc241d;
+    --color-green-dim: #98971a;
+    --color-yellow-dim: #d79921;
+    --color-blue-dim: #458588;
+    --color-purple-dim: #b16286;
+    --color-aqua-dim: #689d6a;
+    --color-orange-dim: #d65d0e;
+
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+
+    --animate-pop: pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    --animate-blink: blink 1s steps(1) infinite;
+    --animate-rise: rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    @keyframes pop {
+        from { opacity: 0; transform: scale(0.94) translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+    @keyframes rise {
+        from { opacity: 0; transform: translateY(24px) scale(0.96); }
+        to { opacity: 1; transform: none; }
+    }
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-strong,
-b {
-	color: #222;
+
+@layer base {
+    html, body {
+        @apply h-full overflow-hidden bg-bg0h text-fg font-mono antialiased;
+        overscroll-behavior: none;
+    }
+    ::selection {
+        @apply bg-yellow text-bg0h;
+    }
+    a, button {
+        @apply cursor-pointer;
+    }
 }
-a {
-	color: #3273dc;
+
+@layer components {
+    .t-cmd {
+        @apply text-aqua underline decoration-aqua/40 decoration-dotted underline-offset-4 hover:bg-aqua hover:text-bg0h hover:no-underline;
+    }
+    .t-link {
+        @apply text-blue underline decoration-blue/40 underline-offset-4 hover:bg-blue hover:text-bg0h hover:no-underline;
+    }
+    .t-dir {
+        @apply text-blue font-bold hover:bg-blue hover:text-bg0h;
+    }
+    .t-file {
+        @apply text-fg hover:bg-fg hover:text-bg0h;
+    }
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-bg2) transparent;
+    }
+    .wallpaper {
+        background-color: var(--color-bg0h);
+        background-image:
+            radial-gradient(ellipse 80% 60% at 75% 110%, color-mix(in oklab, var(--color-orange-dim) 28%, transparent), transparent 70%),
+            radial-gradient(ellipse 60% 50% at 10% -10%, color-mix(in oklab, var(--color-aqua-dim) 22%, transparent), transparent 70%),
+            radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-fg) 9%, transparent) 1px, transparent 0);
+        background-size: auto, auto, 22px 22px;
+    }
 }
-nav a {
-	margin-right: 10px;
+
+@layer components {
+    .phone-wallpaper {
+        background-color: var(--color-bg0h);
+        background-image:
+            radial-gradient(ellipse 120% 70% at 110% 105%, color-mix(in oklab, var(--color-orange) 70%, transparent), transparent 60%),
+            radial-gradient(ellipse 90% 55% at -10% 100%, color-mix(in oklab, var(--color-red-dim) 65%, transparent), transparent 65%),
+            radial-gradient(ellipse 110% 60% at 50% -10%, color-mix(in oklab, var(--color-aqua-dim) 55%, transparent), transparent 70%),
+            radial-gradient(ellipse 80% 50% at 90% 40%, color-mix(in oklab, var(--color-yellow-dim) 35%, transparent), transparent 70%);
+    }
 }
-textarea {
-	width: 100%;
-	font-size: 16px;
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
 }
-input {
-	font-size: 16px;
-}
-content {
-	line-height: 1.6;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-}
-code {
-	padding: 2px 5px;
-	background-color: #f2f2f2;
-}
-pre {
-	padding: 1rem;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border: 1px solid #999;
-	color: #222;
-	padding: 2px 0px 2px 20px;
-	margin: 0px;
-	font-style: italic;
-}
+
+@source inline("{text,bg}-{bg0,bg0h,bg1,bg2,bg3,fg,fg2,fg3,fg4,gray,red,green,yellow,blue,purple,aqua,orange}");
