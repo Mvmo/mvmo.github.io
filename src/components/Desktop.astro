@@ -1,0 +1,264 @@
+---
+import AppIcon from './AppIcon.astro';
+import { LINKS, PROFILE } from '../data/content';
+
+const dock = [
+    { app: 'terminal', label: 'ghostty' },
+    { app: 'xkit', label: 'xkit' },
+    { app: 'duck', label: 'duck' },
+    { app: 'rustic-fuzz', label: 'rustic-fuzz' },
+    { app: 'nvim', label: 'about.md' },
+    { app: 'browser', label: 'browser' },
+] as const;
+const links = [
+    { app: 'github', label: 'github', href: LINKS.github },
+    { app: 'x', label: 'x', href: LINKS.x },
+] as const;
+---
+
+<div id="desktop" class="wallpaper fixed inset-0 hidden lg:block">
+    <div class="pointer-events-none absolute bottom-28 left-12 select-none leading-none text-fg/[0.06]">
+        <div class="text-[11vw] font-extrabold tracking-tighter">~/{PROFILE.handle}</div>
+        <div class="mt-2 pl-2 text-sm tracking-widest text-fg/15">
+            type <span class="text-yellow/40">help</span>
+        </div>
+    </div>
+
+    <header class="absolute inset-x-0 top-0 z-[5000] flex h-8 items-center gap-4 bg-bg0h/85 px-3 text-xs text-fg3 backdrop-blur-md border-b border-bg1/80">
+        <div class="relative">
+            <button id="menu-btn" type="button" class="flex items-center gap-2 rounded-md px-2 py-0.5 font-bold text-fg hover:bg-bg1" aria-haspopup="menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" class="size-4 text-yellow drop-shadow-[0_0_6px_var(--color-yellow)]" fill="currentColor" aria-hidden="true">
+                        <mask id="duck-cut">
+                            <rect width="24" height="24" fill="#fff" />
+                            <circle cx="9.8" cy="7.2" r="1" fill="#000" />
+                            <path d="M10.5 15c2 1.8 5 1.8 7-.4-2 .6-4.5.6-7 .4Z" fill="#000" />
+                        </mask>
+                        <g mask="url(#duck-cut)">
+                            <circle cx="9" cy="8" r="4.2" />
+                            <path d="M5.2 7.6 1.8 9c.7 1.6 1.6 1.6 3.6 1.2Z" />
+                            <path d="M5 13.5c0-2 2-2.5 4.5-2 2.5.5 4.5.5 7-.3 2-.6 3.5-1.7 5-2.7 1 2.5.5 6-1 8.5-1.7 2.6-5 3.8-8.5 3.8-4 0-7-2.8-7-7.3Z" />
+                        </g>
+                    </svg>{PROFILE.handle}
+            </button>
+            <div id="menu" role="menu" class="absolute left-0 top-7 hidden w-56 rounded-lg border border-bg2 bg-bg0/95 p-1 shadow-2xl backdrop-blur-md">
+                <button type="button" role="menuitem" data-menu="about" class="flex w-full justify-between rounded px-2.5 py-1.5 hover:bg-orange hover:text-bg0h">about me <span class="opacity-60">nvim</span></button>
+                <button type="button" role="menuitem" data-menu="timeline" class="flex w-full justify-between rounded px-2.5 py-1.5 hover:bg-orange hover:text-bg0h">timeline <span class="opacity-60">since 2013</span></button>
+                <button type="button" role="menuitem" data-menu="terminal" class="flex w-full justify-between rounded px-2.5 py-1.5 hover:bg-orange hover:text-bg0h">new terminal <span class="opacity-60">ctrl+n</span></button>
+                <div class="my-1 h-px bg-bg2"></div>
+                <button type="button" role="menuitem" data-menu="reboot" class="flex w-full rounded px-2.5 py-1.5 hover:bg-orange hover:text-bg0h">reboot</button>
+                <button type="button" role="menuitem" data-menu="shutdown" class="flex w-full rounded px-2.5 py-1.5 hover:bg-orange hover:text-bg0h">shut down</button>
+            </div>
+        </div>
+        <span id="win-title" class="truncate font-bold text-fg2">desktop</span>
+        <div class="ml-auto flex items-center gap-4">
+            <a href={LINKS.github} target="_blank" rel="noopener" class="hover:text-fg">github.com/Mvmo</a>
+            <time id="clock" class="tabular-nums text-fg2"></time>
+        </div>
+    </header>
+
+    <div id="wm" class="absolute inset-x-0 top-8 bottom-0"></div>
+
+    <nav id="dock" class="absolute bottom-3 left-1/2 z-[5000] flex -translate-x-1/2 items-end gap-2.5 rounded-[22px] border border-bg2/70 bg-bg0/70 px-3 py-2.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,.8)] backdrop-blur-xl" aria-label="dock">
+        {
+            dock.map((d) => (
+                <button type="button" data-app={d.app} class="group relative transition-transform duration-150 hover:-translate-y-1.5" aria-label={`open ${d.label}`}>
+                    <AppIcon app={d.app} class="size-12 text-[48px]" />
+                    <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-bg2 bg-bg0h px-2 py-0.5 text-[11px] text-fg2 opacity-0 transition-opacity group-hover:opacity-100">
+                        {d.label}
+                    </span>
+                    <span class="absolute -bottom-2 left-1/2 size-1 -translate-x-1/2 rounded-full bg-fg4 opacity-0 group-data-[running]:opacity-100 group-data-[focused]:bg-orange group-data-[focused]:shadow-[0_0_6px_var(--color-orange)]" />
+                </button>
+            ))
+        }
+        <span class="mx-1 h-10 w-px self-center bg-bg2"></span>
+        {
+            links.map((l) => (
+                <a href={l.href} target="_blank" rel="noopener" class="group relative transition-transform duration-150 hover:-translate-y-1.5" aria-label={l.label}>
+                    <AppIcon app={l.app} class="size-12 text-[48px]" />
+                    <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-bg2 bg-bg0h px-2 py-0.5 text-[11px] text-fg2 opacity-0 transition-opacity group-hover:opacity-100">
+                        {l.label}
+                    </span>
+                </a>
+            ))
+        }
+    </nav>
+
+    <div id="boot" class="absolute inset-0 z-[9000] grid place-items-center bg-black transition-opacity duration-500">
+        <div id="power-screen" class="flex flex-col items-center gap-7">
+            <button id="power-btn" type="button" class="group grid size-28 place-items-center rounded-full border-2 border-bg2 text-bg3 transition hover:border-yellow hover:text-yellow hover:shadow-[0_0_60px_-10px_var(--color-yellow)] focus-visible:border-yellow focus-visible:text-yellow focus-visible:outline-none" aria-label="power on">
+                <svg viewBox="0 0 24 24" class="size-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" /></svg>
+            </button>
+            <div class="text-center">
+                <div class="text-sm font-bold tracking-[0.3em] text-fg3">{PROFILE.handle.toUpperCase()}-PC</div>
+                <div class="mt-2 text-xs text-bg4">press <span class="text-fg3">enter</span> or click to power on</div>
+            </div>
+        </div>
+        <pre id="boot-log" class="absolute inset-0 hidden overflow-hidden p-8 text-[13px] leading-relaxed text-fg3"></pre>
+    </div>
+</div>
+
+<script>
+    import { Desktop } from '../lib/desktop';
+    import { sleep, reducedMotion } from '../lib/util';
+    import { PROFILE, PROJECTS } from '../data/content';
+
+    const mq = matchMedia('(min-width: 1024px)');
+
+    let started = false;
+
+    function start() {
+        if (started || !mq.matches) {
+            return;
+        }
+
+        started = true;
+
+        const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+
+        const desktop = new Desktop($('#wm'), $('#dock'), $('#win-title'));
+
+        const boot = $('#boot');
+        const powerScreen = $('#power-screen');
+        const powerBtn = $('#power-btn');
+        const log = $('#boot-log');
+        const menu = $('#menu');
+        const menuBtn = $('#menu-btn');
+        const clock = $('#clock');
+
+        const ok = '<span class="text-green">OK</span>';
+        const time = (t: string) => `<span class="text-gray">[    ${t}]</span>`;
+
+        const bootLines: [number, string][] = [
+            [0, `<span class="text-yellow">mvBIOS</span> v26.12   (c) ${new Date().getFullYear()} ${PROFILE.name}`],
+            [60, ''],
+            [90, `CPU    caffeine-powered, 1 core, many threads   ${ok}`],
+            [90, `RAM    64 GB, mostly browser tabs               ${ok}`],
+            [110, `DISK   /dev/projects: ${PROJECTS.map((p) => `<span class="text-aqua">${p.id}</span>`).join(' ')}`],
+            [120, ''],
+            [60, `${time('0.000000')} booting mvOS 26.12 (web)`],
+            [70, `${time('0.000001')} <span class="text-gray">built on JavaScript, so it boots exactly as fast as that other OS with the React search bar</span>`],
+            [70, `${time('0.081337')} mounting <span class="text-blue">~/projects</span>`],
+            [70, `${time('0.142000')} loading colorscheme <span class="text-orange">gruvbox-dark</span>`],
+            [70, `${time('0.230512')} starting ghostty x4`],
+            [90, `${time('0.311000')} <span class="text-green">reached target</span> desktop`],
+        ];
+
+        let state: 'off' | 'booting' | 'on' = 'off';
+        let skip = false;
+
+        async function powerOn() {
+            if (state !== 'off') {
+                return;
+            }
+
+            state = 'booting';
+            skip = reducedMotion();
+
+            powerScreen.classList.add('hidden');
+            log.classList.remove('hidden');
+            log.innerHTML = '';
+
+            for (const [ms, line] of bootLines) {
+                if (!skip) {
+                    await sleep(ms);
+                }
+
+                log.innerHTML += line + '\n';
+            }
+
+            if (!skip) {
+                await sleep(350);
+            }
+
+            boot.classList.add('opacity-0', 'pointer-events-none');
+
+            state = 'on';
+            desktop.bootedAt = Date.now();
+            desktop.bootLayout();
+        }
+
+        function shutdown() {
+            desktop.closeAll();
+            state = 'off';
+
+            log.classList.add('hidden');
+            powerScreen.classList.remove('hidden');
+            boot.classList.remove('opacity-0', 'pointer-events-none');
+
+            powerBtn.focus();
+        }
+
+        function setMenuOpen(open: boolean) {
+            menu.classList.toggle('hidden', !open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        function tick() {
+            const now = new Date();
+            const date = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+            const hhmm = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+            clock.textContent = `${date}  ${hhmm}`;
+        }
+
+        powerBtn.addEventListener('click', powerOn);
+        powerBtn.focus();
+
+        boot.addEventListener('click', () => {
+            if (state === 'booting') {
+                skip = true;
+            }
+        });
+
+        addEventListener('keydown', (e) => {
+            if (!mq.matches) {
+                return;
+            }
+
+            if (state === 'off' && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                powerOn();
+            } else if (state === 'booting') {
+                skip = true;
+            } else if (state === 'on' && (e.metaKey || e.ctrlKey) && e.key === 'n') {
+                e.preventDefault();
+                desktop.openTerminal({ autorun: ['help'] });
+            }
+        });
+
+        document.addEventListener('mvmo:reboot', async () => {
+            shutdown();
+            await sleep(400);
+            powerOn();
+        });
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenuOpen(menu.classList.contains('hidden'));
+        });
+
+        document.addEventListener('click', () => setMenuOpen(false));
+
+        menu.addEventListener('click', (e) => {
+            const item = (e.target as HTMLElement).closest<HTMLElement>('[data-menu]')?.dataset.menu;
+
+            if (item === 'about') {
+                desktop.openEditor(['about.md']);
+            } else if (item === 'timeline') {
+                desktop.openTerminal({ autorun: ['timeline'] });
+            } else if (item === 'terminal') {
+                desktop.openTerminal({ autorun: ['help'] });
+            } else if (item === 'reboot') {
+                document.dispatchEvent(new CustomEvent('mvmo:reboot'));
+            } else if (item === 'shutdown') {
+                shutdown();
+            }
+        });
+
+        tick();
+        setInterval(tick, 10_000);
+    }
+
+    start();
+    mq.addEventListener('change', start);
+</script>
