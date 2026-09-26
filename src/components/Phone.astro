@@ -1,0 +1,161 @@
+---
+import AppIcon from './AppIcon.astro';
+import { LINKS, PROFILE, PROJECTS } from '../data/content';
+
+type App = { app: 'terminal' | 'xkit' | 'duck' | 'rustic-fuzz' | 'nvim' | 'browser' | 'timeline' | 'github' | 'x'; label: string; href?: string };
+const grid: App[] = [
+    { app: 'xkit', label: 'xkit' },
+    { app: 'duck', label: 'Duck' },
+    { app: 'rustic-fuzz', label: 'rustic-fuzz' },
+    { app: 'nvim', label: 'About' },
+    { app: 'timeline', label: 'Timeline' },
+    { app: 'browser', label: 'Browser' },
+    { app: 'github', label: 'GitHub', href: LINKS.github },
+    { app: 'x', label: 'X', href: LINKS.x },
+];
+const dock: App[] = [
+    { app: 'terminal', label: 'Ghostty' },
+    { app: 'nvim', label: 'About' },
+    { app: 'github', label: 'GitHub', href: LINKS.github },
+    { app: 'x', label: 'X', href: LINKS.x },
+];
+---
+
+<div id="phone-root" class="fixed inset-0 flex items-center justify-center bg-bg0h font-sans lg:hidden sm:wallpaper">
+    <div
+        id="phone"
+        class="phone-wallpaper relative h-dvh w-full overflow-hidden text-fg sm:h-[min(844px,94dvh)] sm:w-auto sm:aspect-[390/844] sm:rounded-[56px] sm:border-[11px] sm:border-black sm:shadow-[0_0_0_2px_var(--color-bg2),0_40px_100px_-20px_rgba(0,0,0,.9)]"
+    >
+        <div class="pointer-events-none absolute inset-x-0 top-0 z-50 flex h-12 items-center justify-between px-7 pt-1 text-[15px] font-semibold">
+            <span data-clock class="tabular-nums w-14 text-center"></span>
+            <span class="absolute left-1/2 top-2.5 hidden h-[30px] w-[110px] -translate-x-1/2 rounded-full bg-black sm:block"></span>
+            <span class="flex items-center gap-1.5">
+                <svg viewBox="0 0 18 12" class="h-3" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+                <svg viewBox="0 0 16 12" class="h-3" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.3 10.3 0 0 0 8 .2C5.2.2 2.6 1.3.7 3.2L2 4.6a8.3 8.3 0 0 1 6-2.4Zm0 3.9c1.3 0 2.5.5 3.4 1.3l1.4-1.4A6.8 6.8 0 0 0 8 4.1c-1.8 0-3.5.7-4.8 1.9l1.4 1.4A4.8 4.8 0 0 1 8 6.1Zm0 3.8c.5 0 1 .2 1.3.6L8 11.8l-1.3-1.3c.3-.4.8-.6 1.3-.6Z" /></svg>
+                <span class="relative ml-0.5 flex h-3 w-6 items-center rounded-[4px] border border-current/50 p-[1.5px]"><span class="h-full w-[78%] rounded-[2px] bg-current"></span></span>
+            </span>
+        </div>
+
+        <main id="home" class="absolute inset-0 flex flex-col px-6 pt-16 pb-6 transition-[scale,opacity,filter] duration-300">
+            <button type="button" data-open="terminal" class="w-full rounded-[26px] bg-bg0/55 p-4 text-left font-mono shadow-lg ring-1 ring-fg/10 backdrop-blur-xl active:scale-[0.98] transition-transform">
+                <div class="flex items-start gap-3.5">
+                    <pre class="text-[9px] leading-[1.15] font-bold"><span class="text-yellow"> __  __ </span>
+<span class="text-yellow">|  \/  |</span>
+<span class="text-orange">| \  / |</span>
+<span class="text-orange">| |\/| |</span>
+<span class="text-red">| |  | |</span>
+<span class="text-red">|_|  |_|</span></pre>
+                    <div class="min-w-0 text-[11.5px] leading-snug">
+                        <div><b class="text-yellow">{PROFILE.user}</b>@<b class="text-yellow">{PROFILE.host}</b></div>
+                        <div class="text-fg3">{PROFILE.name}</div>
+                        <div class="mt-1 text-fg4">ghostty, nvim, gruvbox</div>
+                        <div class="text-fg4">langs: all of them</div>
+                    </div>
+                </div>
+                <p class="mt-3 text-[12px] leading-snug text-fg2">{PROFILE.tagline}</p>
+            </button>
+
+            <div class="mt-7 grid grid-cols-4 gap-x-4 gap-y-6">
+                {
+                    grid.map((a) => {
+                        const Tag = a.href ? 'a' : 'button';
+                        return (
+                            <Tag
+                                {...(a.href ? { href: a.href, target: '_blank', rel: 'noopener' } : { type: 'button', 'data-open': a.app })}
+                                class="flex flex-col items-center gap-1.5 active:opacity-70"
+                            >
+                                <AppIcon app={a.app} class="aspect-square w-full max-w-16 text-[clamp(52px,15vw,64px)]" />
+                                <span class="max-w-full truncate text-[11.5px] font-medium [text-shadow:0_1px_3px_rgba(0,0,0,.6)]">{a.label}</span>
+                            </Tag>
+                        );
+                    })
+                }
+            </div>
+
+            <div class="mt-auto mb-4 space-y-1.5 font-mono text-[11px]">
+                {
+                    PROJECTS.map((p) => (
+                        <button type="button" data-open={p.id} class="flex w-full items-center gap-2 rounded-xl bg-bg0/40 px-3 py-2 text-left ring-1 ring-fg/5 backdrop-blur-md active:bg-bg0/70">
+                            <span class:list={['size-1.5 shrink-0 rounded-full', `bg-${p.accent}`]} />
+                            <b class="shrink-0 whitespace-nowrap text-fg">{p.name}</b>
+                            <span class="truncate text-fg4">{p.tagline}</span>
+                        </button>
+                    ))
+                }
+            </div>
+
+            <nav class="flex justify-around rounded-[32px] bg-fg/12 px-3 py-3 backdrop-blur-2xl ring-1 ring-fg/10" aria-label="dock">
+                {
+                    dock.map((a) => {
+                        const Tag = a.href ? 'a' : 'button';
+                        return (
+                            <Tag {...(a.href ? { href: a.href, target: '_blank', rel: 'noopener' } : { type: 'button', 'data-open': a.app })} class="active:opacity-70" aria-label={a.label}>
+                                <AppIcon app={a.app} class="size-[clamp(52px,15vw,62px)] text-[clamp(52px,15vw,62px)]" />
+                            </Tag>
+                        );
+                    })
+                }
+            </nav>
+        </main>
+
+        <section id="app-layer" class="absolute inset-0 z-30 hidden flex-col bg-bg0 font-mono" aria-live="polite">
+            <div class="flex h-24 shrink-0 items-end gap-2 border-b border-bg1 bg-bg0h px-4 pb-2.5">
+                <button type="button" data-close class="-ml-1 flex items-center gap-0.5 px-1 py-1 font-sans text-[16px] text-orange active:opacity-60">
+                    <svg viewBox="0 0 12 20" class="h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8" /></svg>
+                    Home
+                </button>
+                <span data-app-title class="ml-auto truncate text-[12px] text-fg4"></span>
+            </div>
+            <div data-app-body class="relative min-h-0 flex-1"></div>
+            <div class="h-7 shrink-0"></div>
+        </section>
+
+        <div id="lock" class="phone-wallpaper absolute inset-0 z-40 flex touch-none flex-col items-center px-5 pt-16 pb-5 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]">
+            <svg viewBox="0 0 16 20" class="h-5 opacity-90" fill="currentColor"><path d="M8 1a5 5 0 0 0-5 5v3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5Zm-3 5a3 3 0 1 1 6 0v3H5Z" /></svg>
+            <div data-date class="mt-3 text-[18px] font-semibold opacity-90"></div>
+            <div data-clock class="text-[92px] font-bold leading-none tracking-tight tabular-nums [text-shadow:0_4px_30px_rgba(0,0,0,.3)]"></div>
+
+            <div class="mt-auto w-full space-y-2">
+                <div class="flex gap-3 rounded-[22px] bg-bg0/55 p-3.5 backdrop-blur-xl ring-1 ring-fg/10">
+                    <AppIcon app="terminal" class="size-9 text-[36px]" />
+                    <div class="min-w-0 flex-1 text-[13px] leading-snug">
+                        <div class="flex justify-between font-semibold"><span>Ghostty</span><span class="font-normal text-fg4">now</span></div>
+                        <div class="text-fg2">{PROJECTS.length} projects are waiting in ~/projects</div>
+                    </div>
+                </div>
+                <div class="flex gap-3 rounded-[22px] bg-bg0/40 p-3.5 backdrop-blur-xl ring-1 ring-fg/10">
+                    <AppIcon app="xkit" class="size-9 text-[36px]" />
+                    <div class="min-w-0 flex-1 text-[13px] leading-snug">
+                        <div class="flex justify-between font-semibold"><span>xkit</span><span class="font-normal text-fg4">2m ago</span></div>
+                        <div class="text-fg2">Finished 2 modules in 1.18s</div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 animate-pulse text-[14px] text-fg2">swipe up to unlock</div>
+        </div>
+
+        <button type="button" id="home-bar" class="absolute bottom-0 left-1/2 z-50 flex h-7 w-44 -translate-x-1/2 items-center justify-center" aria-label="go home">
+            <span class="h-[5px] w-32 rounded-full bg-fg"></span>
+        </button>
+    </div>
+</div>
+
+<script>
+    import { initPhone } from '../lib/phone';
+
+    const mq = matchMedia('(min-width: 1024px)');
+
+    let started = false;
+
+    function start() {
+        if (started || mq.matches) {
+            return;
+        }
+
+        started = true;
+        initPhone();
+    }
+
+    start();
+    mq.addEventListener('change', start);
+</script>
