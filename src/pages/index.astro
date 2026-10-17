@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import Desktop from '../components/Desktop.astro';
+import Phone from '../components/Phone.astro';
+import { LINKS, PROFILE, PROJECTS } from '../data/content';
+
+const title = `${PROFILE.name} | ${PROFILE.handle}`;
+
+const discordInviteComment = `<!--
+
+  Reading the source? 🙂
+  If you're into programming, come say hi on my Discord:
+  https://discord.gg/v3DsAFYCX
+
+-->`;
+---
+
+<!doctype html>
+<Fragment set:html={discordInviteComment} />
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#1d2021" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>{title}</title>
+        <meta name="description" content={PROFILE.tagline} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={PROFILE.tagline} />
+        <link rel="canonical" href={Astro.site} />
+    </head>
+    <body>
+        <div class="sr-only">
+            <h1>{PROFILE.name} ({PROFILE.handle})</h1>
+            <p>{PROFILE.tagline}</p>
+            <h2>Projects</h2>
+            <ul>
+                {
+                    PROJECTS.map((p) => (
+                        <li>
+                            <a href={p.url}>{p.name}</a>: {p.tagline}
+                        </li>
+                    ))
+                }
+            </ul>
+            <a href={LINKS.github}>GitHub</a>
+            <a href={LINKS.x}>X</a>
+        </div>
+        <Desktop />
+        <Phone />
+        <noscript>
+            <div class="fixed inset-0 z-[99999] grid place-items-center bg-bg0h p-8 text-center">
+                <p>This site is a little desktop and needs JavaScript. Find me on <a class="t-link" href={LINKS.github}>GitHub</a>.</p>
+            </div>
+        </noscript>
+    </body>
+</html>
